@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Privacy — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<div class="narrow-page">
+  <div class="shell" style="max-width: 760px;">
+    <span class="eyebrow">Privacy</span>
+    <h1>A small data footprint, on purpose.</h1>
+    <p>AgroCare AI is a screening prototype. It is designed to collect as little personal information as possible.</p>
+    <h2>What is stored</h2>
+    <ul>
+      <li>An anonymous random session identifier in a browser cookie.</li>
+      <li>The compressed leaf photo, the prediction, confidence, image-quality measurements and optional feedback.</li>
+      <li>No name, email address, phone number, precise location or account is required.</li>
+    </ul>
+    <h2>What is not done</h2>
+    <ul>
+      <li>Photos are not sent to a third-party AI service; inference runs on the project server.</li>
+      <li>Photos are not used to retrain the model automatically.</li>
+      <li>No advertising or cross-site tracking scripts are used.</li>
+    </ul>
+    <h2>Your control</h2>
+    <p>You can delete an individual screening or clear all history from the History page. Clearing browser cookies also detaches the anonymous record.</p>
+    <h2>Contact</h2>
+    <p>For a real deployment, replace this page with the project team’s contact details, data-retention period and institutional privacy policy.</p>
+    <a class="btn btn-outline" href="{{ url_for('main.index') }}">{{ t('back_home') }}</a>
+  </div>
+</div>
+{% endblock %}

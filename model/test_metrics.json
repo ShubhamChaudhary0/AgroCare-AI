@@ -1,0 +1,20 @@
+{
+  "overall": {
+    "accuracy": 0.9439824945295405,
+    "macro_f1": 0.9426163871699194,
+    "weighted_f1": 0.9431162326440465,
+    "top3_accuracy": 0.9925601750547046,
+    "log_loss": 0.17135528658938873,
+    "ece": 0.007760866468269346,
+    "temperature": 1.6999999999999997,
+    "num_test_images": 2285
+  },
+  "supported": {
+    "supported_accuracy": 0.9424719101123595,
+    "supported_macro_f1": 0.9411062920954435,
+    "rejection_rate_on_supported_images": 0.0,
+    "ood_recall_on_background_test": 1.0,
+    "num_supported_test_images": 2225,
+    "num_background_test_images": 60
+  }
+}

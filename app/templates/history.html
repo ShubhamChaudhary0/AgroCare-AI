@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ t('history_title') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<div class="history-page">
+  <div class="shell">
+    <div class="history-head">
+      <div>
+        <span class="eyebrow">{{ t('anonymous') }}</span>
+        <h1>{{ t('history_title') }}</h1>
+        <p>{{ t('history_lede') }}</p>
+      </div>
+      {% if scans %}
+      <form method="post" action="{{ url_for('main.clear_history') }}" data-confirm="{{ t('confirm_clear') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-outline btn-small" type="submit">{{ t('clear_history') }}</button>
+      </form>
+      {% endif %}
+    </div>
+
+    {% if scans %}
+    <div class="history-list">
+      {% for scan in scans %}
+      <article class="history-row">
+        <img src="{{ scan.image_url }}" alt="{{ scan.display_label }}" loading="lazy">
+        <div class="history-main">
+          <strong>{{ scan.display_label }}</strong>
+          <small>{{ datefmt(scan.created_at) }} · {{ (scan.confidence * 100) | round(1) }}% {{ t('confidence') }}
+            {% if scan.uncertain %} · <span style="color: var(--gold);">{{ t('uncertain_tag') }}</span>{% endif %}
+          </small>
+        </div>
+        <div class="history-confidence">
+          {{ (scan.confidence * 100) | round(0) | int }}%
+          <small>{{ t('confidence') }}</small>
+        </div>
+        <div class="history-actions">
+          <a class="row-link" href="{{ url_for('main.result', scan_id=scan.id) }}">{{ t('view_result') }}</a>
+          <form method="post" action="{{ url_for('main.delete_history', scan_id=scan.id) }}" data-confirm="{{ t('confirm_delete') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="icon-btn" type="submit" aria-label="{{ t('delete') }}">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 3.5h4M6.5 6l.6 10h5.8l.6-10M8.5 9v4M11.5 9v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state history-empty">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M51 10C36 11 22 16 16 25c-4.2 6.4-3.3 14.2 1.4 18.8 4.7 4.6 12.5 4.8 18.6.6C45.2 38.2 50 23.8 51 10Z" stroke="currentColor" stroke-width="2"/><path d="M14 52c5.7-11.3 14-19.1 25-24.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <h2>{{ t('history_empty') }}</h2>
+      <p>{{ t('history_empty_text') }}</p>
+      <a class="btn btn-primary" href="{{ url_for('main.index') }}#check">{{ t('scan_again') }}</a>
+    </div>
+    {% endif %}
+
+    <p class="disclaimer" style="margin-top: 26px;">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.1"/></svg>
+      {{ t('save_note') }}
+    </p>
+  </div>
+</div>
+{% endblock %}

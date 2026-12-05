@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="{{ 'hi' if lang == 'hi' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143d2b">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="AgroCare AI — confidence-aware, AI-assisted crop disease screening with practical treatment and prevention guidance.">
+  <title>{% block title %}{{ t('app_name') }} — {{ t('hero_eyebrow') }}{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t('skip') }}</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="{{ t('app_name') }} home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M25.7 6.3C18 6.7 10.6 9.5 7.4 14.2c-2.2 3.2-1.8 7.2.7 9.6 2.5 2.4 6.5 2.6 9.6.4 4.7-3.2 7.4-10.7 8-17.9Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 26c3-5.8 7.3-9.9 12.7-12.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>
+          <strong>{{ t('app_name') }}</strong>
+          <small>crop health, clarified</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a href="{{ url_for('main.index') }}" {% if request.endpoint == 'main.index' %}class="active"{% endif %}>{{ t('nav_home') }}</a>
+        <a href="{{ url_for('main.library') }}" {% if request.endpoint == 'main.library' %}class="active"{% endif %}>{{ t('nav_library') }}</a>
+        <a href="{{ url_for('main.history') }}" {% if request.endpoint == 'main.history' %}class="active"{% endif %}>{{ t('nav_history') }}</a>
+        <a href="{{ url_for('main.about') }}" {% if request.endpoint == 'main.about' %}class="active"{% endif %}>{{ t('nav_about') }}</a>
+        <a class="nav-api" href="{{ url_for('main.about') }}#api">API <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+        <a class="lang-toggle" href="{{ url_for('main.language', lang='hi' if lang == 'en' else 'en', next=request.full_path) }}" hreflang="{{ 'hi' if lang == 'en' else 'en' }}">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="1.3"/><path d="M2.8 10h14.4M10 2.8c2.2 2 3.2 4.6 3.2 7.2S12.2 15.2 10 17.2C7.8 15.2 6.8 12.6 6.8 10S7.8 4.8 10 2.8Z" stroke="currentColor" stroke-width="1.3"/></svg>
+          {{ t('language') }}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="shell flash-stack" role="status">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">
+              <span>{{ message }}</span>
+              <button type="button" aria-label="Dismiss" data-dismiss-flash>×</button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="{{ url_for('main.index') }}">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M25.7 6.3C18 6.7 10.6 9.5 7.4 14.2c-2.2 3.2-1.8 7.2.7 9.6 2.5 2.4 6.5 2.6 9.6.4 4.7-3.2 7.4-10.7 8-17.9Z" stroke="currentColor" stroke-width="1.8"/><path d="M7 26c3-5.8 7.3-9.9 12.7-12.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <strong>{{ t('app_name') }}</strong>
+        </a>
+        <p>{{ t('footer_tagline') }}</p>
+        <p class="footer-note">{{ t('powered_by') }}</p>
+      </div>
+      <div>
+        <h3>{{ t('nav_check') }}</h3>
+        <a href="{{ url_for('main.index') }}#check">{{ t('upload_title') }}</a>
+        <a href="{{ url_for('main.library') }}">{{ t('nav_library') }}</a>
+        <a href="{{ url_for('main.history') }}">{{ t('nav_history') }}</a>
+        <a href="{{ url_for('main.privacy') }}">Privacy</a>
+      </div>
+      <div>
+        <h3>{{ t('crops_title') }}</h3>
+        {% for crop in crops[:6] %}
+          <a href="{{ url_for('main.library', crop=crop.name) }}">{{ crop['name_hi'] if lang == 'hi' else crop.name }}</a>
+        {% endfor %}
+      </div>
+      <div class="footer-disclaimer">
+        <h3>{{ t('quick_facts') }}</h3>
+        <p>{{ t('footer_disclaimer') }}</p>
+        <p class="footer-note">© {{ current_year }} AgroCare AI · Final-year project</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="scan-overlay" data-scan-overlay hidden>
+    <div class="scan-modal" role="status" aria-live="polite">
+      <div class="leaf-loader" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none"><path d="M51 10C36 11 22 16 16 25c-4.2 6.4-3.3 14.2 1.4 18.8 4.7 4.6 12.5 4.8 18.6.6C45.2 38.2 50 23.8 51 10Z" stroke="currentColor" stroke-width="2.5"/><path d="M14 52c5.7-11.3 14-19.1 25-24.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="scan-line"></span>
+      </div>
+      <strong>{{ t('scanning') }}</strong>
+      <p class="scan-subtitle">{{ t('scanning_subtitle') }}</p>
+      <ul class="scan-steps">
+        <li>{{ t('scanning_step_1') }}</li>
+        <li>{{ t('scanning_step_2') }}</li>
+        <li>{{ t('scanning_step_3') }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=2" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

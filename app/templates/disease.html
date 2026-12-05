@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ loc(disease, 'disease') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+<div class="detail-page">
+  <div class="shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('main.library') }}">{{ t('nav_library') }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ loc(disease, 'crop') }}</span>
+    </nav>
+
+    <header class="detail-hero">
+      <div>
+        <span class="eyebrow">{{ loc(disease, 'crop') }} · {{ loc(disease, 'category') }}</span>
+        <h1>{{ loc(disease, 'disease') }}</h1>
+        <div class="local">{{ disease.disease_hi if lang == 'en' else disease.disease }}</div>
+      </div>
+      <div class="detail-tags">
+        <span class="meta-chip severity-chip severity-{{ disease.severity }}">{{ t('severity') }}: {{ severity_label(disease.severity) }}</span>
+        {% if disease.healthy %}<span class="meta-chip">{{ t('healthy_label') }}</span>{% endif %}
+        <span class="meta-chip">{{ loc(disease, 'category') }}</span>
+      </div>
+    </header>
+
+    <div class="detail-grid">
+      <div class="detail-content">
+        {% if disease.healthy %}
+        <div class="healthy-banner">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 4.5C13.7 4.8 8.3 7 6 10.6c-1.6 2.5-1.2 5.7.6 7.5 1.8 1.8 5 2 7.5.4 3.6-2.3 5.8-7.7 6.4-14Z" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 21c2.2-4.9 5.7-8.4 10.3-10.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div><strong>{{ t('healthy_heading') }}</strong><br>{{ t('healthy_text') }}</div>
+        </div>
+        {% endif %}
+
+        <section>
+          <h2>{{ t('symptoms') }}</h2>
+          <ul class="guidance-list">
+            {% for item in loc(disease, 'symptoms') %}
+            <li><span class="bullet">✓</span><span>{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{{ t('treatment') }}</h2>
+          <ul class="guidance-list treatment-list">
+            {% for item in loc(disease, 'treatment') %}
+            <li><span class="bullet">→</span><span>{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{{ t('prevention') }}</h2>
+          <ul class="guidance-list prevention-list">
+            {% for item in loc(disease, 'prevention') %}
+            <li><span class="bullet">✚</span><span>{{ item }}</span></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <section>
+          <h2>{{ t('when_to_seek') }}</h2>
+          <div class="seek-help" style="border-top: 0; margin-top: 0; padding-top: 0;">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5M12 16v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div><p>{{ loc(disease, 'seek_help') }}</p></div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="side-card">
+          <h3>{{ t('quick_facts') }}</h3>
+          <dl class="fact-list">
+            <div><dt>{{ t('crop') }}</dt><dd>{{ loc(disease, 'crop') }}</dd></div>
+            <div><dt>{{ t('category') }}</dt><dd>{{ loc(disease, 'category') }}</dd></div>
+            <div><dt>{{ t('severity') }}</dt><dd>{{ severity_label(disease.severity) }}</dd></div>
+            {% if disease.pathogen %}<div><dt>{{ t('pathogen') }}</dt><dd style="max-width: 190px; font-style: italic;">{{ disease.pathogen }}</dd></div>{% endif %}
+            <div><dt>{{ t('result') }}</dt><dd>{{ t('healthy_label') if disease.healthy else t('disease_heading') }}</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="{{ url_for('main.index') }}#check">{{ t('scan_button') }} <span aria-hidden="true">→</span></a>
+
+          {% if related %}
+          <div class="related-list">
+            <h4>{{ t('about_crop') }}</h4>
+            {% for item in related %}
+            <a href="{{ url_for('main.disease_detail', disease_id=item.id) }}"><span>{{ loc(item, 'disease') }}</span><span aria-hidden="true">→</span></a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
+
+    <p class="disclaimer" style="margin-top: 30px;">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.1"/><path d="M8 4.5v4M8 11v.1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      {{ t('footer_disclaimer') }}
+    </p>
+  </div>
+</div>
+{% endblock %}

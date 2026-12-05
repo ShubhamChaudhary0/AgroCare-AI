@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}{{ t('app_name') }} — {{ t('hero_title') }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <h1>{{ t('hero_title') }}</h1>
+      <p class="hero-lede">{{ t('hero_lede') }}</p>
+      <div class="hero-badges" aria-label="Highlights">
+        <span><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.8 3.2C10 3.5 5.8 4.9 4.1 7.7c-1.3 2-.9 4.4.6 5.9 1.5 1.5 4 1.6 5.8.2 2.8-2 4.1-6.5 4.3-10.6Z" stroke="currentColor" stroke-width="1.2"/><path d="M3.3 15.3c1.6-3.5 4.3-5.9 7.4-7.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>{{ t('hero_badge_1') }}</span>
+        <span><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M2.5 9h13M9 2.5c2 1.9 2.9 4.1 2.9 6.5S11 13.6 9 15.5c-2-1.9-2.9-4.1-2.9-6.5S7 4.4 9 2.5Z" stroke="currentColor" stroke-width="1.2"/></svg>{{ t('hero_badge_2') }}</span>
+        <span><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2.2 15 4.8v4.4c0 3.4-2.5 5.7-6 6.7-3.5-1-6-3.3-6-6.7V4.8L9 2.2Z" stroke="currentColor" stroke-width="1.2"/><path d="m6.2 9 1.8 1.8 3.8-3.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t('hero_badge_3') }}</span>
+      </div>
+      <div class="hero-proof">
+        <div class="avatar-stack" aria-hidden="true"><span>🌿</span><span>🍅</span><span>🌽</span></div>
+        <p><strong>Field-first design</strong><br><span>Built for low-bandwidth, mobile use.</span></p>
+      </div>
+    </div>
+
+    <div class="hero-panel" id="check">
+      <div class="upload-card">
+        <div class="upload-head">
+          <div>
+            <h2>{{ t('upload_title') }}</h2>
+          </div>
+        </div>
+        <form method="post" action="{{ url_for('main.diagnose') }}" enctype="multipart/form-data" class="upload-form" data-screening-form>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label class="dropzone" for="file-input" data-dropzone>
+            <input id="file-input" type="file" name="image" accept="image/jpeg,image/png,image/webp" required data-file-input>
+            <div class="dropzone-empty" data-dropzone-empty>
+              <span class="camera-badge" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M6 11.5h4l2-3h8l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><circle cx="16" cy="18" r="4.2" stroke="currentColor" stroke-width="1.7"/></svg>
+              </span>
+              <strong>{{ t('upload_drop') }}</strong>
+              <span class="drop-or">{{ t('upload_or') }}</span>
+              <span class="btn btn-outline btn-small">{{ t('choose_photo') }}</span>
+              <small>{{ t('upload_hint') }}</small>
+            </div>
+            <div class="dropzone-preview" data-dropzone-preview hidden>
+              <img alt="" data-preview-image>
+              <div class="preview-meta">
+                <span data-preview-name></span>
+                <button type="button" class="preview-remove" data-remove-file aria-label="Remove photo">×</button>
+              </div>
+            </div>
+          </label>
+          <button class="btn btn-primary btn-full" type="submit">{{ t('scan_button') }} <span aria-hidden="true">→</span></button>
+          <p class="privacy-line"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor" stroke-width="1.1"/><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.1"/></svg>{{ t('privacy_note') }}</p>
+        </form>
+      </div>
+      <div class="sample-strip">
+        <div class="sample-heading">
+          <strong>{{ t('sample_title') }}</strong>
+          <span>{{ t('sample_note') }}</span>
+        </div>
+        <div class="sample-grid">
+          {% for sample in samples[:6] %}
+          <form method="post" action="{{ url_for('main.diagnose_sample') }}" class="sample-card" data-screening-form>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="sample" value="{{ sample.file }}">
+            <button type="submit" aria-label="Screen sample: {{ sample.label }}">
+              <img src="{{ url_for('static', filename='samples/' ~ sample.file) }}" alt="{{ sample.label }}" loading="lazy">
+              <span>{{ sample.label_hi if lang == 'hi' else sample.label }}</span>
+            </button>
+          </form>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="Project statistics">
+  <div class="shell stats-grid">
+    <div><strong>{{ ((accuracy * 100) | round(1)) if accuracy else '—' }}{% if accuracy %}<span>%</span>{% endif %}</strong><small>{{ t('stats_accuracy') }}</small></div>
+    <div><strong>{{ kb_stats.crops }}</strong><small>{{ t('stats_crops') }}</small></div>
+    <div><strong>{{ kb_stats.classes }}</strong><small>{{ t('stats_classes') }}</small></div>
+    <div><strong>{{ kb_stats.diseases }}</strong><small>{{ t('stats_guidance') }}</small></div>
+  </div>
+</section>
+
+<section class="section how-section">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>{{ t('how_title') }}</h2>
+      </div>
+      <p>{{ t('how_lede') }}</p>
+    </div>
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">01</span>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M6 11h4l2-3h8l2 3h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="18" r="4" stroke="currentColor" stroke-width="1.6"/></svg></div>
+        <h3>{{ t('step_1_title') }}</h3>
+        <p>{{ t('step_1_text') }}</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">02</span>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M26 6C18.5 6.4 11.4 9 8.3 13.5c-2 3-1.7 6.8.6 9.1 2.3 2.3 6.1 2.5 9.1.4 4.5-3.1 7.6-10.2 8-17Z" stroke="currentColor" stroke-width="1.6"/><path d="M7 26c3-5.8 7-9.8 12-12.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="23" cy="23" r="5" fill="#f7f4ea" stroke="currentColor" stroke-width="1.6"/><path d="m21 23 1.4 1.4L25 21.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        <h3>{{ t('step_2_title') }}</h3>
+        <p>{{ t('step_2_text') }}</p>
+      </article>
+      <article class="step-card">
+        <span class="step-number">03</span>
+        <div class="step-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M8 25V15M16 25V8M24 25v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 25h22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m20 10 3-3 3 3M23 7v8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>{{ t('step_3_title') }}</h3>
+        <p>{{ t('step_3_text') }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section trust-section">
+  <div class="shell trust-grid">
+    <div class="trust-intro">
+      <span class="eyebrow">Care, not certainty</span>
+      <h2>{{ t('trust_title') }}</h2>
+      <p>{{ t('how_lede') }}</p>
+      <a href="{{ url_for('main.about') }}" class="text-link">{{ t('nav_about') }} <span aria-hidden="true">→</span></a>
+    </div>
+    <article class="trust-card">
+      <div class="trust-icon"><svg viewBox="0 0 28 28" fill="none"><path d="M14 3.5 23 7v6c0 5.2-3.8 8.7-9 10.2C8.8 21.7 5 18.2 5 13V7l9-3.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 13.5 13 16l4.5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>{{ t('trust_1_title') }}</h3>
+      <p>{{ t('trust_1_text') }}</p>
+    </article>
+    <article class="trust-card">
+      <div class="trust-icon"><svg viewBox="0 0 28 28" fill="none"><path d="M5 5.5h9a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H5v-14ZM23 5.5h-3a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h3v-14Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 10h5M8 13.5h4M18 10h3M18 13.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+      <h3>{{ t('trust_2_title') }}</h3>
+      <p>{{ t('trust_2_text') }}</p>
+    </article>
+    <article class="trust-card">
+      <div class="trust-icon"><svg viewBox="0 0 28 28" fill="none"><rect x="6" y="12" width="16" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 12V9a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5"/><circle cx="14" cy="18" r="1.4" fill="currentColor"/></svg></div>
+      <h3>{{ t('trust_3_title') }}</h3>
+      <p>{{ t('trust_3_text') }}</p>
+    </article>
+  </div>
+</section>
+
+<section class="section crops-section">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Coverage</span>
+        <h2>{{ t('crops_title') }}</h2>
+      </div>
+      <p>{{ t('crops_lede') }}</p>
+    </div>
+    <div class="crop-grid">
+      {% for crop in crops %}
+      <a class="crop-chip" href="{{ url_for('main.library', crop=crop.name) }}">
+        <span class="crop-dot" aria-hidden="true"></span>
+        <span><strong>{{ crop.name_hi if lang == 'hi' else crop.name }}</strong><small>{{ crop.disease_count }} disease{{ '' if crop.disease_count == 1 else 's' }} + healthy</small></span>
+        <span class="crop-arrow" aria-hidden="true">↗</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="library-cta">
+      <p><strong>{{ kb_stats.classes }} supported crop-health classes.</strong> Browse symptoms, treatment and prevention guides.</p>
+      <a class="btn btn-outline" href="{{ url_for('main.library') }}">{{ t('nav_library') }} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="shell cta-card">
+    <div class="cta-leaf" aria-hidden="true">
+      <svg viewBox="0 0 220 220" fill="none"><path d="M192 22C108 25 55 50 33 86c-19 31-10 70 21 90 31 21 71 16 94-12 31-39 42-95 44-142Z" stroke="currentColor" stroke-width="2"/><path d="M28 202c28-59 71-104 130-139" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M78 148c-2-17 2-34 12-50M105 119c17 1 33 7 46 19M62 169c16 0 31 5 44 15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <span class="eyebrow">Start with a photo</span>
+      <h2>{{ t('cta_title') }}</h2>
+      <p>{{ t('cta_text') }}</p>
+    </div>
+    <a class="btn btn-light" href="{{ url_for('main.index') }}#check">{{ t('cta_button') }} <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

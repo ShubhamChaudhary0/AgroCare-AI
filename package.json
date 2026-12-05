@@ -1,0 +1,11 @@
+{
+  "name": "agrocare-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Confidence-aware crop-disease screening web app",
+  "scripts": {
+    "dev": "node scripts/run_py.js run.py",
+    "start": "node scripts/run_py.js run.py",
+    "test": "node scripts/run_py.js -m pytest -q"
+  }
+}

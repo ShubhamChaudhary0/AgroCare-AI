@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}{{ t('about_title') }} — {{ t('app_name') }}{% endblock %}
+{% block content %}
+{% set supported = metadata.get('supported_test_metrics', {}) %}
+{% set overall = metadata.get('test_metrics', {}) %}
+<div class="about-page">
+  <div class="shell">
+    <span class="eyebrow">{{ t('nav_about') }}</span>
+    <h1 style="font-size: clamp(2.7rem, 5vw, 4.4rem); margin-bottom: 16px;">{{ t('about_title') }}</h1>
+    <p class="about-lede"><strong>{{ t('about_lede_lead') }}</strong> {{ t('about_lede') }}</p>
+
+    <div class="metric-grid">
+      <div class="metric-card">
+        <strong>{{ ((supported.get('supported_accuracy', overall.get('accuracy', 0))) * 100) | round(1) }}%</strong>
+        <span>{{ t('model_accuracy') }}</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ ((supported.get('supported_macro_f1', overall.get('macro_f1', 0))) * 100) | round(1) }}%</strong>
+        <span>{{ t('model_macro_f1') }}</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ ((overall.get('top3_accuracy', 0)) * 100) | round(1) }}%</strong>
+        <span>{{ t('model_top3') }}</span>
+      </div>
+      <div class="metric-card">
+        <strong>{{ ((supported.get('ood_recall_on_background_test', 0)) * 100) | round(1) }}%</strong>
+        <span>{{ t('model_ood') }}</span>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-content">
+        <section style="border-top: 0; padding-top: 0;">
+          <h2>{{ t('model_title') }}</h2>
+          <p><strong>{{ t('about_lede_lead') }}</strong> {{ t('model_overview') }}</p>
+          <p>{{ t('evaluation_text') }}</p>
+          <ul>
+            <li><strong>Backbone:</strong> MobileNetV2 pre-trained on ImageNet, frozen as a feature extractor.</li>
+            <li><strong>Head:</strong> batch-normalised embedding, two regularised dense layers and a 39-way output.</li>
+            <li><strong>Calibration:</strong> temperature scaling fitted on the validation split; the app converts logits to calibrated probabilities.</li>
+            <li><strong>Rejection class:</strong> a “not a supported plant leaf” class trained on PlantVillage background images, supported by confidence, margin and image-quality gates.</li>
+            <li><strong>Explainability:</strong> Grad-CAM on the final convolutional layer shows where the model looked.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>{{ t('evaluation_title') }}</h2>
+          <p>
+            The held-out test split contains {{ metadata.get('test_images', 0) }} images. Of these,
+            {{ supported.get('num_supported_test_images', '—') }} are supported crop images and
+            {{ supported.get('num_background_test_images', '—') }} are unsupported background images.
+            Accuracy on the 38 supported classes is {{ ((supported.get('supported_accuracy', 0)) * 100) | round(2) }}%.
+          </p>
+          <div class="chart-grid">
+            <figure>
+              <img src="{{ url_for('static', filename='img/confusion_matrix.png') }}" alt="Normalised confusion matrix for the 39 output classes" loading="lazy">
+              <figcaption>Normalised confusion matrix, held-out test set</figcaption>
+            </figure>
+            <figure>
+              <img src="{{ url_for('static', filename='img/training_history.png') }}" alt="Training and validation loss and accuracy curves" loading="lazy">
+              <figcaption>Training and validation curves</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {% if field %}
+        <section>
+          <h2>{{ t('field_title') }}</h2>
+          <p>
+            {{ t('field_lede') }}
+            <strong>{{ field.num_images }}</strong> images across
+            <strong>{{ field.num_classes }}</strong> classes were screened with the
+            same model and gates used by the app.
+          </p>
+          <div class="metric-grid">
+            <div class="metric-card">
+              <strong>{{ (field.accuracy * 100) | round(1) }}%</strong>
+              <span>{{ t('field_accuracy') }}</span>
+            </div>
+            <div class="metric-card">
+              <strong>{{ (field.top3_accuracy * 100) | round(1) }}%</strong>
+              <span>{{ t('field_top3') }}</span>
+            </div>
+            <div class="metric-card">
+              <strong>{{ (field.uncertain_rate * 100) | round(1) }}%</strong>
+              <span>{{ t('field_uncertain') }}</span>
+            </div>
+            <div class="metric-card">
+              <strong>{{ (field.coverage * 100) | round(1) }}%</strong>
+              <span>{{ t('field_coverage') }}</span>
+            </div>
+          </div>
+          <div class="field-callout">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 9v4.5M12 17v.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <div>{{ t('field_callout') }}</div>
+          </div>
+        </section>
+        {% endif %}
+
+        <section>
+          <h2>{{ t('limitations_title') }}</h2>
+          <div class="limitation-grid">
+            <div class="limitation"><strong>Domain gap</strong>{{ t('limitation_1') }}</div>
+            <div class="limitation"><strong>Coverage</strong>{{ t('limitation_2') }}</div>
+            <div class="limitation"><strong>Not a lab test</strong>{{ t('limitation_3') }}</div>
+            <div class="limitation"><strong>Language review</strong>{{ t('limitation_4') }}</div>
+          </div>
+        </section>
+
+        <section id="api">
+          <h2>{{ t('api_title') }}</h2>
+          <p>{{ t('api_lede') }}</p>
+          <p><strong>{{ t('api_endpoint') }}:</strong> <code>POST /api/predict</code> · multipart/form-data · field <code>image</code> · optional <code>lang=en|hi</code></p>
+          <div class="code-block"><span class="comment"># Screen a leaf photo</span>
+<span class="prompt">$</span> curl -X POST http://localhost:5000/api/predict \
+  -F "image=@leaf.jpg" \
+  -F "lang=en"</div>
+          <div class="code-block">{
+  "prediction": { "class_id": "tomato_late_blight", "crop": "Tomato",
+                  "disease": "Late blight", "supported": true, "healthy": false },
+  "confidence": 0.9821,
+  "uncertain": false,
+  "uncertainty_reasons": [],
+  "top_predictions": [ ... ],
+  "image_quality": { "status": "good", "score": 0.84, ... },
+  "guidance": { "symptoms": [ ... ], "treatment": [ ... ], "prevention": [ ... ] },
+  "disclaimer": "Screening support only ..."
+}</div>
+          <p><strong>Other endpoints:</strong> <code>GET /api/health</code>, <code>GET /api/model</code>, <code>GET /api/classes</code>, <code>GET /api/diseases</code>, <code>GET /api/diseases/&lt;id&gt;</code>, <code>GET /api/history</code>.</p>
+          <p>{{ t('api_note') }}</p>
+        </section>
+
+        <section>
+          <h2>Data, credit and reproducibility</h2>
+          <p>
+            The model was trained on the unaugmented <strong>PlantVillage</strong> dataset (38 crop-health
+            classes plus a background/rejection class), distributed under CC BY 3.0. Training and evaluation
+            code, the dataset manifest, class list, metrics and the exported model are included in the project
+            repository. The app never sends photos to a third party.
+          </p>
+          <ul>
+            <li>Dataset: Hughes &amp; Salathé, PlantVillage (CC BY 3.0).</li>
+            <li>Backbone weights: ImageNet pre-trained MobileNetV2 through Keras Applications.</li>
+            <li>Stack: Python, TensorFlow/Keras, Flask, SQLite, vanilla JavaScript and custom CSS.</li>
+            <li>Deployment: Gunicorn + reverse proxy; Dockerfile included.</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside>
+        <div class="spec-card">
+          <h3>{{ t('model_title') }}</h3>
+          <dl class="spec-list">
+            <div><dt>{{ t('model_architecture') }}</dt><dd>MobileNetV2 + MLP</dd></div>
+            <div><dt>{{ t('model_dataset') }}</dt><dd>PlantVillage</dd></div>
+            <div><dt>{{ t('model_classes') }}</dt><dd>{{ card.supported_count }} + reject</dd></div>
+            <div><dt>{{ t('model_accuracy') }}</dt><dd>{{ ((supported.get('supported_accuracy', 0)) * 100) | round(2) }}%</dd></div>
+            <div><dt>{{ t('model_macro_f1') }}</dt><dd>{{ ((supported.get('supported_macro_f1', 0)) * 100) | round(2) }}%</dd></div>
+            <div><dt>{{ t('model_top3') }}</dt><dd>{{ ((overall.get('top3_accuracy', 0)) * 100) | round(2) }}%</dd></div>
+            <div><dt>{{ t('model_calibration') }}</dt><dd>{{ '%.4f'|format(overall.get('ece', 0)) }}</dd></div>
+            <div><dt>{{ t('model_temperature') }}</dt><dd>{{ '%.2f'|format(metadata.get('temperature', 1)) }}</dd></div>
+            <div><dt>Input</dt><dd>{{ metadata.get('input_size', 160) }} × {{ metadata.get('input_size', 160) }}</dd></div>
+            <div><dt>Version</dt><dd>{{ metadata.get('version', '1.0.0') }}</dd></div>
+            <div><dt>Trained</dt><dd>{{ metadata.get('trained_at', '—')[:10] }}</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="{{ url_for('main.index') }}#check" style="margin-top: 18px;">{{ t('scan_button') }}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

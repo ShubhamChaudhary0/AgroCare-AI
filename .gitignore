@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Runtime data
+instance/
+app/static/uploads/*
+!app/static/uploads/.gitkeep
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Training scratch / bulky data
+data/raw/
+data/external/
+training/head_best.keras
+training/train.log
+training/train.pid
+model/head_best.keras
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,271 @@
+{
+  "dataset": "PlantDoc test split (real-world field images)",
+  "num_images": 230,
+  "num_classes": 27,
+  "accuracy": 0.1696,
+  "top3_accuracy": 0.3957,
+  "coverage": 0.3826,
+  "selective_accuracy": 0.2159,
+  "uncertain_rate": 0.6174,
+  "supported_prediction_rate": 0.7652,
+  "mean_confidence": 0.7157,
+  "uncertainty_reasons": {
+    "unsupported": 54,
+    "low_confidence": 67,
+    "close_call": 30,
+    "image_quality": 33
+  },
+  "per_class": {
+    "apple_cedar_apple_rust": {
+      "n": 9,
+      "accuracy": 0.1111,
+      "coverage": 0.3333,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6873
+    },
+    "apple_healthy": {
+      "n": 9,
+      "accuracy": 0.1111,
+      "coverage": 0.5556,
+      "selective_accuracy": 0.2,
+      "mean_confidence": 0.716
+    },
+    "apple_scab": {
+      "n": 9,
+      "accuracy": 0.1111,
+      "coverage": 0.3333,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.573
+    },
+    "blueberry_healthy": {
+      "n": 11,
+      "accuracy": 0.2727,
+      "coverage": 0.2727,
+      "selective_accuracy": 1.0,
+      "mean_confidence": 0.6038
+    },
+    "cherry_healthy": {
+      "n": 10,
+      "accuracy": 0.1,
+      "coverage": 0.4,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.7611
+    },
+    "corn_cercospora_leaf_spot": {
+      "n": 4,
+      "accuracy": 0.5,
+      "coverage": 0.75,
+      "selective_accuracy": 0.6667,
+      "mean_confidence": 0.8645
+    },
+    "corn_common_rust": {
+      "n": 10,
+      "accuracy": 0.1,
+      "coverage": 0.8,
+      "selective_accuracy": 0.125,
+      "mean_confidence": 0.7329
+    },
+    "corn_northern_leaf_blight": {
+      "n": 12,
+      "accuracy": 0.1667,
+      "coverage": 0.75,
+      "selective_accuracy": 0.2222,
+      "mean_confidence": 0.8394
+    },
+    "grape_black_rot": {
+      "n": 8,
+      "accuracy": 0.25,
+      "coverage": 0.625,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.749
+    },
+    "grape_healthy": {
+      "n": 12,
+      "accuracy": 0.4167,
+      "coverage": 0.3333,
+      "selective_accuracy": 0.75,
+      "mean_confidence": 0.7875
+    },
+    "peach_healthy": {
+      "n": 9,
+      "accuracy": 0.5556,
+      "coverage": 0.0,
+      "selective_accuracy": null,
+      "mean_confidence": 0.7395
+    },
+    "pepper_bell_bacterial_spot": {
+      "n": 9,
+      "accuracy": 0.3333,
+      "coverage": 0.3333,
+      "selective_accuracy": 0.3333,
+      "mean_confidence": 0.6791
+    },
+    "pepper_bell_healthy": {
+      "n": 8,
+      "accuracy": 0.125,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6778
+    },
+    "potato_early_blight": {
+      "n": 7,
+      "accuracy": 0.1429,
+      "coverage": 0.4286,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6702
+    },
+    "potato_late_blight": {
+      "n": 8,
+      "accuracy": 0.0,
+      "coverage": 0.5,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6634
+    },
+    "raspberry_healthy": {
+      "n": 7,
+      "accuracy": 0.2857,
+      "coverage": 0.2857,
+      "selective_accuracy": 1.0,
+      "mean_confidence": 0.7069
+    },
+    "soybean_healthy": {
+      "n": 8,
+      "accuracy": 0.0,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6279
+    },
+    "squash_powdery_mildew": {
+      "n": 6,
+      "accuracy": 0.1667,
+      "coverage": 0.5,
+      "selective_accuracy": 0.3333,
+      "mean_confidence": 0.754
+    },
+    "strawberry_healthy": {
+      "n": 8,
+      "accuracy": 0.0,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6717
+    },
+    "tomato_bacterial_spot": {
+      "n": 9,
+      "accuracy": 0.0,
+      "coverage": 0.4444,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6243
+    },
+    "tomato_early_blight": {
+      "n": 8,
+      "accuracy": 0.125,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.7887
+    },
+    "tomato_healthy": {
+      "n": 8,
+      "accuracy": 0.0,
+      "coverage": 0.25,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.6756
+    },
+    "tomato_late_blight": {
+      "n": 10,
+      "accuracy": 0.5,
+      "coverage": 0.3,
+      "selective_accuracy": 0.6667,
+      "mean_confidence": 0.7301
+    },
+    "tomato_leaf_mold": {
+      "n": 5,
+      "accuracy": 0.0,
+      "coverage": 0.2,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.8901
+    },
+    "tomato_mosaic_virus": {
+      "n": 9,
+      "accuracy": 0.0,
+      "coverage": 0.4444,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.7539
+    },
+    "tomato_septoria_leaf_spot": {
+      "n": 11,
+      "accuracy": 0.0909,
+      "coverage": 0.2727,
+      "selective_accuracy": 0.3333,
+      "mean_confidence": 0.6648
+    },
+    "tomato_yellow_leaf_curl_virus": {
+      "n": 6,
+      "accuracy": 0.0,
+      "coverage": 0.1667,
+      "selective_accuracy": 0.0,
+      "mean_confidence": 0.8375
+    }
+  },
+  "top_confusions": [
+    {
+      "truth": "corn_northern_leaf_blight",
+      "predicted": "corn_cercospora_leaf_spot",
+      "count": 6
+    },
+    {
+      "truth": "corn_common_rust",
+      "predicted": "corn_cercospora_leaf_spot",
+      "count": 5
+    },
+    {
+      "truth": "tomato_early_blight",
+      "predicted": "unsupported",
+      "count": 5
+    },
+    {
+      "truth": "tomato_yellow_leaf_curl_virus",
+      "predicted": "unsupported",
+      "count": 5
+    },
+    {
+      "truth": "corn_common_rust",
+      "predicted": "corn_northern_leaf_blight",
+      "count": 4
+    },
+    {
+      "truth": "grape_healthy",
+      "predicted": "tomato_late_blight",
+      "count": 4
+    },
+    {
+      "truth": "strawberry_healthy",
+      "predicted": "strawberry_leaf_scorch",
+      "count": 4
+    },
+    {
+      "truth": "tomato_healthy",
+      "predicted": "tomato_late_blight",
+      "count": 4
+    },
+    {
+      "truth": "tomato_late_blight",
+      "predicted": "unsupported",
+      "count": 4
+    },
+    {
+      "truth": "tomato_leaf_mold",
+      "predicted": "unsupported",
+      "count": 4
+    },
+    {
+      "truth": "apple_cedar_apple_rust",
+      "predicted": "apple_black_rot",
+      "count": 3
+    },
+    {
+      "truth": "apple_cedar_apple_rust",
+      "predicted": "unsupported",
+      "count": 3
+    }
+  ]
+}
